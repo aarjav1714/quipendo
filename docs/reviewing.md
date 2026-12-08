@@ -15,7 +15,7 @@ For store reviewers, and for anyone who wants to see it work before connecting a
 
 - **No network in the demo.** Open the browser's developer tools on the Quipendo page and watch the Network tab: the demo makes no request at all. (The extension's pages may connect only to `https://platform.quip.com`; the content security policy forbids everything else.)
 - **The preview cannot be used against the page.** A document's text is drawn as text nodes and a short list of plain elements ([`src/ui/markdownPreview.ts`](../src/ui/markdownPreview.ts)). Raw HTML in a document is shown as the characters it is, links are inert (they have no `href`), images are placeholders, and nothing in it makes a request. A test feeds it hostile documents (scripts, `javascript:` and `data:` links, event handlers) and checks the result.
-- **Only reads with a real account.** The only requests are `GET`s to `platform.quip.com`. The code refuses anything else, and in Chrome and Firefox the browser itself blocks any write request the extension tries to send. See [PRIVACY.md](../PRIVACY.md).
+- **Only reads with a real account.** The only requests are `GET`s to `platform.quip.com`. The code refuses anything else, and in Edge, Chrome and Firefox the browser itself blocks any write request the extension tries to send. See [PRIVACY.md](../PRIVACY.md).
 - **No remote code and no third-party code.** The extension bundles only the first-party files in `src/`. [BUILDING.md](../BUILDING.md) rebuilds the submitted package from the source.
 - **Permissions.** `storage`, `activeTab`, `declarativeNetRequest` (not in Safari) and `https://platform.quip.com/*`, each explained under [Permission justifications](chrome-web-store.md#privacy-tab).
 
@@ -24,6 +24,10 @@ For store reviewers, and for anyone who wants to see it work before connecting a
 **Chrome Web Store, Test instructions** (the field takes at most 500 characters)
 
 > No account or credentials needed. Click the Quipendo toolbar icon. On the page that opens, press "Try the demo" in step 1: a made-up account runs inside the page, with no token and no network. Press "Preview" to see a sample document (calendar, Kanban board, tracker) and its Markdown tab. Then choose "Keep it in this browser", press "Scan", "Start export" and "Save as .zip": 13 notes. Steps: https://github.com/aarjav1714/quipendo/blob/main/docs/reviewing.md
+
+**Microsoft Edge Add-ons, Notes for certification**
+
+> There are no test credentials to give: the extension reads a person's own Quip documents with a personal access token from a Quip account (Quip is being retired by Salesforce), which cannot be shared. It has a built-in demo with made-up documents that needs no token and makes no network request. Click the Quipendo toolbar icon; on the page that opens press "Try the demo" in step 1, then "Preview" to see a sample document (calendar, Kanban board, tracker) and its "Markdown" tab. Then choose "Keep it in this browser", press "Scan", "Start export" and "Save as .zip": 13 Markdown notes. Permissions: storage (settings), activeTab (the address of the open Quip page), declarativeNetRequest (one rule that blocks any non-GET request the extension itself sends) and https://platform.quip.com/* (Quip's API, GET only). No remote code. Full steps: https://github.com/aarjav1714/quipendo/blob/main/docs/reviewing.md
 
 **Firefox Add-ons, Notes for reviewers**
 

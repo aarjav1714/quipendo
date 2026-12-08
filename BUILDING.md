@@ -16,7 +16,7 @@ npm run verify-build -- --target firefox    # checks the manifest, permissions, 
 
 `dist-firefox/` is the submitted package: its contents are zipped so that `manifest.json` is at the top. The code in it is bundled and minified by esbuild (`scripts/build.mjs`) from the TypeScript in `src/ui/exporter.ts` and `src/background.ts`; `scripts/targets.mjs` holds the per-browser manifest differences.
 
-`npm run build:all` builds all three packages: `dist/` (Chrome and other Chromium browsers), `dist-firefox/` and `dist-safari/`.
+`npm run build:all` builds all three packages: `dist/` (Chrome, Edge and other Chromium browsers), `dist-firefox/` and `dist-safari/`.
 
 ## Check it
 

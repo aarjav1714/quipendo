@@ -1,8 +1,8 @@
 # Quipendo privacy policy
 
-*Last updated 26 November 2026.*
+*Last updated 8 December 2026.*
 
-Quipendo copies your own Quip documents to Markdown files on your computer. It has no server, no accounts, no analytics and no advertising. This page says exactly what it handles. It applies to the browser extension (Chrome and other Chromium browsers, Firefox and Safari) and to the command line tool, which share one code base.
+Quipendo copies your own Quip documents to Markdown files on your computer. It has no server, no accounts, no analytics and no advertising. This page says exactly what it handles. It applies to the browser extension (Microsoft Edge, Chrome and other Chromium browsers, Firefox and Safari) and to the command line tool, which share one code base.
 
 ## What it handles
 
@@ -26,15 +26,15 @@ Uninstalling the extension removes everything it stored in the browser. Files al
 - It does not send your token, your documents or anything about you anywhere except Quip's API. The extension's content security policy lets its pages connect only to `https://platform.quip.com`, and the browser enforces that.
 - It does not collect analytics, usage statistics or crash reports, use cookies (requests are sent without credentials), load remote code or show advertising.
 - It does not sell or share data, and it does not use data for anything other than the export you asked for.
-- It does not change anything in Quip. Every request is a read. In Chrome and Firefox the browser also blocks any write request (`POST`, `PUT`, `PATCH`, `DELETE`) that the extension itself would send, to any address. Safari has no way to do that for an extension's own requests, so the Safari version relies on its own checks and says so on its page.
+- It does not change anything in Quip. Every request is a read. In Edge, Chrome and Firefox the browser also blocks any write request (`POST`, `PUT`, `PATCH`, `DELETE`) that the extension itself would send, to any address. Safari has no way to do that for an extension's own requests, so the Safari version relies on its own checks and says so on its page.
 
-The use of information handled by Quipendo adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements: it is used only to provide the export you asked for, is not transferred to anyone else, is not used for advertising, and no person reads it.
+The use of information handled by Quipendo adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements, and to the personal information rules (section 1.5) of the [Microsoft Edge Add-ons developer policies](https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies#15-personal-information): it is used only to provide the export you asked for, is not transferred to anyone else, is not used for advertising, and no person reads it.
 
 ## Permissions
 
 - `storage`: your choices and, only if you ask, the token. (The stored copy of an export uses the browser's IndexedDB, which needs no permission.)
 - `activeTab`: when you click the toolbar icon on a Quip page, the address of that tab is read so the export can be limited to that document or folder. Nothing else is read from the page, and no scripts are injected.
-- `declarativeNetRequest` (Chrome and Firefox; the Safari version does not ask for it): one rule that blocks write requests sent by the extension, as described above. It does not touch the pages you visit.
+- `declarativeNetRequest` (Edge, Chrome and Firefox; the Safari version does not ask for it): one rule that blocks write requests sent by the extension, as described above. It does not touch the pages you visit.
 - Access to `https://platform.quip.com/*`: Quip's API, for the read requests. Chrome grants it at install; Firefox and Safari may ask you to allow it, and you can withdraw it in the browser's settings.
 
 In Firefox the add-on's manifest declares that the one thing that leaves the browser is the user's Quip access token, sent to Quip's own API (`data_collection_permissions: authenticationInfo`), and Firefox asks you to accept that when you install it. Nothing is sent to the developer.

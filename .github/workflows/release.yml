@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag such as v0.1.0 (it must match the version in package.json) to publish a release:
-# the extension as a .zip for Chrome (ready for "Load unpacked" or the Chrome Web Store), one for Firefox and one for
+# the extension as a .zip for Chrome (ready for "Load unpacked" or the Chrome Web Store; Microsoft Edge Add-ons takes the same
+# file), one for Firefox and one for
 # Safari (the file App Store Connect's Safari web extension packager takes, docs/safari.md), the source that
 # addons.mozilla.org asks for, checksums, and the command line tool to npm when an NPM_TOKEN secret exists.
 on:
