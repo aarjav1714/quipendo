@@ -49,7 +49,7 @@ export interface Capabilities {
   spacesInDownloadNames: boolean;
 }
 
-export type BrowserName = 'chromium' | 'firefox' | 'webkit' | 'safari';
+export type BrowserName = 'chromium' | 'edge' | 'firefox' | 'webkit' | 'safari';
 
 export interface E2EDriver {
   readonly name: BrowserName;

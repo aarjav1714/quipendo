@@ -11,7 +11,7 @@ import { readZip, type ZipEntry } from '../helpers/unzip';
 import { driverFor } from './harness';
 import type { E2EPage } from './harness/types';
 
-// The same scenarios run in every browser: `E2E_BROWSER=chromium|firefox|webkit|safari` (see tests/e2e/harness).
+// The same scenarios run in every browser: `E2E_BROWSER=chromium|edge|firefox|webkit|safari` (see tests/e2e/harness).
 const driver = driverFor(process.env.E2E_BROWSER ?? 'chromium');
 let mock: MockQuip;
 
@@ -135,7 +135,7 @@ async function rescan(page: E2EPage): Promise<void> {
 
 describe(`the extension in ${driver.name}`, () => {
   it('loads with its branding and the production-safe manifest', async () => {
-    if (driver.name === 'chromium') expect(driver.origin()).toMatch(/^chrome-extension:\/\/[a-p]{32}$/);
+    if (driver.name === 'chromium' || driver.name === 'edge') expect(driver.origin()).toMatch(/^chrome-extension:\/\/[a-p]{32}$/);
     const page = await openExporter();
     expect(await page.title()).toBe('Quipendo');
     await expect(page.evaluate(() => (document.querySelector('header img') as HTMLImageElement | null)?.naturalWidth ?? 0)).resolves.toBeGreaterThan(0);

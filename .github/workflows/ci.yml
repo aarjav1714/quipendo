@@ -73,6 +73,20 @@ jobs:
       - run: npm run e2e:firefox
       - run: npm run smoke:firefox
 
+  e2e-edge:
+    name: Browser tests in Microsoft Edge
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The runner image has Microsoft Edge; Playwright's msedge channel finds it.
+      - run: npm run e2e:edge
+      - run: npm run smoke:edge
+
   lint-firefox:
     name: Firefox package lint
     runs-on: ubuntu-latest

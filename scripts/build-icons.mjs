@@ -52,6 +52,9 @@ try {
   await page.evaluate(() => document.getElementById('logo').decode());
   await writeFile(`${root}assets/store/store-icon-128.png`, await page.screenshot({ type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: 128, height: 128 } }));
 
+  // Microsoft Edge Add-ons asks for a square logo, 300x300 recommended. It fills its square, like the packaged icons.
+  await writeFile(`${root}assets/store/edge-logo-300.png`, await renderLogo(300));
+
   await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto(pathToFileURL(`${root}assets/social-preview.html`).href);
   await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
@@ -59,4 +62,4 @@ try {
 } finally {
   await browser.close();
 }
-console.log('Wrote extension/icons/icon-{16,32,48,128}.png, assets/store/store-icon-128.png, assets/logo-512.png, assets/safari-app-icon-1024.png and assets/social-preview.png');
+console.log('Wrote extension/icons/icon-{16,32,48,128}.png, assets/store/store-icon-128.png, assets/store/edge-logo-300.png, assets/logo-512.png, assets/safari-app-icon-1024.png and assets/social-preview.png');

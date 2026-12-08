@@ -17,9 +17,9 @@ export const wipePageStorage = async (): Promise<void> => {
   }
 };
 
-/** Chromium with the extension loaded from `dist-e2e`, driven by Playwright. */
+/** Chromium with the extension loaded from `dist-e2e`, driven by Playwright. With `msedge` it is the installed Microsoft Edge instead. */
 export class ChromiumDriver implements E2EDriver {
-  readonly name = 'chromium' as const;
+  readonly name: 'chromium' | 'edge';
   readonly can: Capabilities = { folder: true, guard: true, background: true, unpermittedReads: true, revocableAccess: false, spacesInDownloadNames: true };
   private context!: BrowserContext;
   private profile = '';
@@ -27,11 +27,15 @@ export class ChromiumDriver implements E2EDriver {
   private mock!: MockQuip;
   private readonly opened = new Set<Page>();
 
+  constructor(private readonly channel: 'chromium' | 'msedge' = 'chromium') {
+    this.name = channel === 'msedge' ? 'edge' : 'chromium';
+  }
+
   async start(mock: MockQuip): Promise<void> {
     this.mock = mock;
     this.profile = await mkdtemp(join(tmpdir(), 'quip-e2e-profile-'));
     this.context = await chromium.launchPersistentContext(this.profile, {
-      channel: 'chromium',
+      channel: this.channel,
       headless: true,
       args: [`--disable-extensions-except=${EXTENSION}`, `--load-extension=${EXTENSION}`],
     });

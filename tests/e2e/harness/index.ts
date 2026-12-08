@@ -9,6 +9,8 @@ export function driverFor(name: string): E2EDriver {
   switch (name as BrowserName) {
     case 'chromium':
       return new ChromiumDriver();
+    case 'edge':
+      return new ChromiumDriver('msedge');
     case 'firefox':
       return new FirefoxDriver();
     case 'webkit':
@@ -16,6 +18,6 @@ export function driverFor(name: string): E2EDriver {
     case 'safari':
       return new SafariDriver();
     default:
-      throw new Error(`No end-to-end driver for "${name}". Use chromium, firefox, webkit or safari.`);
+      throw new Error(`No end-to-end driver for "${name}". Use chromium, edge, firefox, webkit or safari.`);
   }
 }
